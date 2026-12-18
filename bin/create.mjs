@@ -55,6 +55,12 @@ fs.cpSync(templateDir, targetDir, {
   filter: (source) => !EXCLUDED_ENTRIES.has(path.basename(source))
 });
 
+// npm never ships .gitignore files, so prepack adds a copy named _gitignore.
+const packedGitignore = path.join(targetDir, "_gitignore");
+if (fs.existsSync(packedGitignore)) {
+  fs.renameSync(packedGitignore, path.join(targetDir, ".gitignore"));
+}
+
 const pkgPath = path.join(targetDir, "package.json");
 const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
 pkg.name = packageName;

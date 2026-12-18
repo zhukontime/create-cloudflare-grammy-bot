@@ -4,7 +4,7 @@ Scaffold a Telegram bot built with [grammY](https://grammy.dev/), deployed as a 
 
 ## Usage
 
-Requires Node.js >= 22.
+Requires Node.js >= 24.
 
 ```sh
 npx create-cloudflare-grammy-bot my-bot
@@ -16,7 +16,7 @@ npx create-cloudflare-grammy-bot my-bot
 
 - grammY bot on Cloudflare Workers, driven by webhooks
 - `/start`, `/help`, and a plain-text echo — a starting point for all your bot logic
-- A Vitest test running against the real `workerd` runtime via `@cloudflare/vitest-pool-workers`
+- A Vitest test running against the real `workerd` runtime via `@cloudflare/vitest-plugin`
 - `wrangler dev`/`deploy` scripts, plus an ngrok-based local dev script for testing webhooks without deploying
 
 ## Next steps

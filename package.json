@@ -6,7 +6,7 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Career200/create-cloudflare-grammy-bot.git"
+    "url": "git+https://github.com/zhukontime/create-cloudflare-grammy-bot.git"
   },
   "keywords": [
     "grammy",
@@ -17,7 +17,7 @@
     "cli"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=24.0.0"
   },
   "bin": {
     "create-cloudflare-grammy-bot": "./bin/create.mjs"
@@ -27,8 +27,12 @@
     "template"
   ],
   "scripts": {
+    "prepack": "cp template/.gitignore template/_gitignore",
+    "postpack": "rm -f template/_gitignore",
+    "test": "npm run test:template && npm run test:package",
     "test:template": "cd template && npm install && npm test && npm run typecheck",
-    "preversion": "npm run test:template",
+    "test:package": "node scripts/test-package.mjs",
+    "preversion": "npm test",
     "release": "npm version",
     "postversion": "git push --follow-tags && gh release create v$npm_package_version --generate-notes"
   }
